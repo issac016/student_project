@@ -1,0 +1,131 @@
+<section class="student-entry-page">
+  <div class="student-entry-page__overlay"></div>
+  <div class="student-entry-page__glow"></div>
+
+  <div class="student-entry-layout">
+    <aside class="student-entry-hero">
+      <div class="hero-badge">Student Management System</div>
+
+      <h1>Add student records with a clean and organized workflow.</h1>
+
+      <p class="hero-copy">
+        Create new student profiles, keep them stored in the browser, and move smoothly into the dashboard and detail views.
+      </p>
+
+      <div class="hero-stats">
+        <article>
+          <strong>3</strong>
+          <span>Connected Pages</span>
+        </article>
+        <article>
+          <strong>Local</strong>
+          <span>Storage Based</span>
+        </article>
+        <article>
+          <strong>Fast</strong>
+          <span>Student Entry</span>
+        </article>
+      </div>
+
+      <div class="hero-panel">
+        <p>Suggested Flow</p>
+        <ul>
+          <li>Complete the student profile in one pass.</li>
+          <li>Review validations before submission.</li>
+          <li>Open the dashboard to manage saved records.</li>
+        </ul>
+      </div>
+    </aside>
+
+    <article class="student-form-card">
+      <header class="student-form-card__header">
+        <div>
+          <p class="section-label">{{ editingStudentId ? 'Update Student' : 'New Student' }}</p>
+          <h2>{{ editingStudentId ? 'Edit student information' : 'Student registration form' }}</h2>
+          <p class="section-copy">
+            Fill in the required details carefully so the student list stays clear, searchable, and easy to maintain.
+          </p>
+        </div>
+
+        <button type="button" class="dashboard-link-btn" (click)="goToDashboard()">View Dashboard</button>
+      </header>
+
+      @if (successMessage) {
+        <p class="status-banner">{{ successMessage }}</p>
+      }
+
+      <form [formGroup]="studentForm" (ngSubmit)="saveStudent()" class="student-form">
+        <section class="form-block">
+          <div class="form-block__heading">
+            <p class="section-label">Basic Details</p>
+            <span>Required information for student registration</span>
+          </div>
+
+          <div class="form-grid form-grid--two">
+            <label class="form-field">
+              <span>First Name</span>
+              <input type="text" formControlName="firstName" placeholder="Enter first name" />
+              <small>{{ getErrorMessage('firstName') }}</small>
+            </label>
+
+            <label class="form-field">
+              <span>Last Name</span>
+              <input type="text" formControlName="lastName" placeholder="Enter last name" />
+              <small>{{ getErrorMessage('lastName') }}</small>
+            </label>
+
+            <label class="form-field form-field--full">
+              <span>Address</span>
+              <textarea rows="4" formControlName="address" placeholder="Enter full address"></textarea>
+              <small>{{ getErrorMessage('address') }}</small>
+            </label>
+          </div>
+        </section>
+
+        <section class="form-block">
+          <div class="form-block__heading">
+            <p class="section-label">Academic Profile</p>
+            <span>Supporting details for the student record</span>
+          </div>
+
+          <div class="form-grid form-grid--two">
+            <label class="form-field">
+              <span>Date of Birth</span>
+              <input type="date" formControlName="dateOfBirth" />
+              <small>{{ getErrorMessage('dateOfBirth') }}</small>
+            </label>
+
+            <label class="form-field">
+              <span>Age</span>
+              <input type="number" formControlName="age" min="1" max="120" placeholder="Enter age" />
+              <small>{{ getErrorMessage('age') }}</small>
+            </label>
+
+            <label class="form-field">
+              <span>Gender</span>
+              <select formControlName="gender">
+                @for (gender of genderOptions; track gender) {
+                  <option [value]="gender">{{ gender }}</option>
+                }
+              </select>
+              <small>{{ getErrorMessage('gender') }}</small>
+            </label>
+
+            <label class="form-field">
+              <span>Phone Number</span>
+              <input type="tel" formControlName="phoneNumber" placeholder="9876543210" />
+              <small>{{ getErrorMessage('phoneNumber') }}</small>
+            </label>
+          </div>
+        </section>
+
+        <footer class="student-form__actions">
+          <button type="button" class="secondary-btn" (click)="clearMessage()">Clear Form</button>
+          <button type="submit" class="primary-btn">
+            {{ editingStudentId ? 'Update Student' : 'Add Student' }}
+          </button>
+        </footer>
+      </form>
+    </article>
+  </div>
+</section>

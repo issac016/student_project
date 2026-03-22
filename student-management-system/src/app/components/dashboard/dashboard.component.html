@@ -1,0 +1,79 @@
+<section class="dashboard-page">
+  <div class="dashboard-overlay"></div>
+
+  <div class="dashboard-shell">
+    <header class="dashboard-header glass-card">
+      <div>
+        <p class="eyebrow">Dashboard</p>
+        <h1>Student directory</h1>
+        <p>Browse, search, edit, and remove records stored in your browser.</p>
+      </div>
+
+      <div class="header-actions">
+        <label class="search-box">
+          <span class="sr-only">Search students</span>
+          <input
+            type="search"
+            [(ngModel)]="searchTerm"
+            (ngModelChange)="onSearchChange($event)"
+            placeholder="Search by first or last name"
+          />
+        </label>
+        <button type="button" class="primary-btn" (click)="navigateToAddStudent()">Add Student</button>
+      </div>
+    </header>
+
+    <section class="student-section glass-card">
+      <div class="table-head">
+        <h2>Stored Students</h2>
+        <span>{{ filteredStudents.length }} result{{ filteredStudents.length === 1 ? '' : 's' }}</span>
+      </div>
+
+      @if (filteredStudents.length) {
+        <div class="student-grid">
+          @for (student of filteredStudents; track student.id) {
+            <article class="student-card" (click)="viewStudent(student.id)">
+              <div class="card-top">
+                <div>
+                  <h3>{{ student.firstName }} {{ student.lastName }}</h3>
+                  <p>ID: {{ student.id.slice(0, 8) }}</p>
+                </div>
+                <span class="age-pill">{{ student.age }} yrs</span>
+              </div>
+
+              <div class="student-meta">
+                <div>
+                  <span>First Name</span>
+                  <strong>{{ student.firstName }}</strong>
+                </div>
+                <div>
+                  <span>Last Name</span>
+                  <strong>{{ student.lastName }}</strong>
+                </div>
+                <div>
+                  <span>Age</span>
+                  <strong>{{ student.age }}</strong>
+                </div>
+                <div>
+                  <span>Phone</span>
+                  <strong>{{ student.phoneNumber }}</strong>
+                </div>
+              </div>
+
+              <div class="card-actions">
+                <button type="button" class="secondary-btn" (click)="editStudent(student, $event)">Edit</button>
+                <button type="button" class="danger-btn" (click)="deleteStudent(student, $event)">Delete</button>
+              </div>
+            </article>
+          }
+        </div>
+      } @else {
+        <div class="empty-state">
+          <h3>No students found</h3>
+          <p>Add a new student or refine your search to see records here.</p>
+          <button type="button" class="primary-btn" (click)="navigateToAddStudent()">Create First Record</button>
+        </div>
+      }
+    </section>
+  </div>
+</section>

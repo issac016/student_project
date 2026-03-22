@@ -1,0 +1,53 @@
+<section class="detail-page">
+  <div class="detail-overlay"></div>
+
+  <div class="detail-shell">
+    @if (student) {
+      <article class="detail-card">
+        <div class="detail-header">
+          <div>
+            <p class="eyebrow">Student Detail</p>
+            <h1>{{ student.firstName }} {{ student.lastName }}</h1>
+            <p class="subcopy">Complete profile view for the selected student record.</p>
+          </div>
+
+          <div class="header-actions">
+            <button type="button" class="secondary-btn" (click)="backToDashboard()">Back to Dashboard</button>
+            <button type="button" class="primary-btn" (click)="editStudent()">Edit Student</button>
+          </div>
+        </div>
+
+        <div class="detail-grid">
+          <div class="detail-item">
+            <span>First Name</span>
+            <strong>{{ student.firstName }}</strong>
+          </div>
+          <div class="detail-item">
+            <span>Last Name</span>
+            <strong>{{ student.lastName }}</strong>
+          </div>
+          <div class="detail-item full-width">
+            <span>Address</span>
+            <strong>{{ student.address }}</strong>
+          </div>
+          <div class="detail-item">
+            <span>Date of Birth</span>
+            <strong>{{ student.dateOfBirth | date: 'longDate' }}</strong>
+          </div>
+          <div class="detail-item">
+            <span>Age</span>
+            <strong>{{ student.age }}</strong>
+          </div>
+          <div class="detail-item">
+            <span>Gender</span>
+            <strong>{{ student.gender }}</strong>
+          </div>
+          <div class="detail-item">
+            <span>Phone Number</span>
+            <strong>{{ student.phoneNumber }}</strong>
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+</section>
